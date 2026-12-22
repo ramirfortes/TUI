@@ -1,0 +1,12 @@
+[project]
+name = "reunion"
+version = "0.1.0"
+description = "Grabador y transcriptor local de reuniones"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "keyring>=25.7.0",
+    "mcp>=1.20,<2",
+    "mlx-whisper",
+    "sherpa-onnx",
+    "textual>=8.2.8",
+]

@@ -33,6 +33,26 @@ python3 serial_tui.py
 
 ---
 
+### [GrabadoraTUI](./GrabadoraTUI/)
+
+Terminal UI para grabar reuniones (Teams, Zoom, Meet…) en macOS, transcribirlas en local y subir el resumen a Notion. Sin bots dentro de la reunión.
+
+**Características principales:**
+- Captura en dos pistas: micrófono y audio del sistema (Core Audio process taps)
+- Transcripción 100 % local con `mlx-whisper`
+- Separación de voces (`Persona 1`, `Persona 2`…) con nombres editables desde la TUI
+- Resumen con `opencode` usando solo modelos gratuitos de una lista blanca
+- Subida a Notion con la conversación completa y verificación posterior
+- La grabación corre en un proceso aparte: cerrar la TUI no la corta
+
+```
+cd GrabadoraTUI
+sh capture/build.sh
+sh run.sh
+```
+
+---
+
 ## Próximamente
 
 Este repositorio irá creciendo con nuevas herramientas TUI orientadas a administración de sistemas, redes y automatización. Cada herramienta tendrá su propio directorio con instalador y documentación independiente.
@@ -41,7 +61,7 @@ Este repositorio irá creciendo con nuevas herramientas TUI orientadas a adminis
 
 ## Requisitos generales
 
-- macOS 12 Monterey o superior
+- macOS 12 Monterey o superior (GrabadoraTUI: macOS 14.2+ en Apple Silicon)
 - Python 3.10+
 - [Homebrew](https://brew.sh)
 
