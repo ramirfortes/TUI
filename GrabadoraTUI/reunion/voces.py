@@ -113,7 +113,7 @@ def apply(folder):
     return old_labels
 
 
-def overview(folder, samples=3):
+def overview(folder, samples=12):
     """Para la TUI: [{persona, nombre, intervenciones, segundos, ejemplos[(hora, texto)]}] de más a menos."""
     folder = Path(folder)
     f = folder / "voces.json"
@@ -128,8 +128,18 @@ def overview(folder, samples=3):
         g = groups.setdefault(p, {"persona": p, "nombre": nom.get(p, ""), "intervenciones": 0, "segundos": 0.0, "ejemplos": []})
         g["intervenciones"] += 1
         g["segundos"] += s["end"] - s["start"]
-        if len(s["text"]) > 25 and len(g["ejemplos"]) < samples:
+        if len(s["text"]) > 25:
             g["ejemplos"].append((stamp(s), s["text"]))
+    for g in groups.values():
+        c = g["ejemplos"]
+        n = len(c)
+        if n > samples:
+            if samples <= 0:
+                g["ejemplos"] = []
+            elif samples == 1:
+                g["ejemplos"] = c[:1]
+            else:
+                g["ejemplos"] = [c[round(k * (n - 1) / (samples - 1))] for k in range(samples)]
     return sorted(groups.values(), key=lambda g: -g["intervenciones"])
 
 

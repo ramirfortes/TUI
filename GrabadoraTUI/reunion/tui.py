@@ -115,7 +115,8 @@ class Voices(ModalScreen):
         with Vertical():
             yield Label("Voces de la reunión. Enter: poner nombre (vacío = quitarlo). Dos voces con el mismo nombre se juntan. Esc: cerrar y guardar.")
             yield DataTable(cursor_type="row")
-            yield Static(id="ejemplos")
+            with VerticalScroll():
+                yield Static(id="ejemplos")
             yield Input(placeholder="Nombre de esta voz...", id="nombre")
 
     def on_mount(self):
@@ -144,7 +145,7 @@ class Voices(ModalScreen):
             return
         g = self.groups[t.cursor_row]
         self.query_one("#ejemplos", Static).update(
-            f"{g['persona']}: algunas frases suyas\n\n" + "\n".join(f"  {h}  {x}" for h, x in g["ejemplos"]))
+            f"{g['persona']}: {len(g['ejemplos'])} frases suyas\n\n" + "\n".join(f"  {h}  {x}" for h, x in g["ejemplos"]))
 
     @on(DataTable.RowHighlighted)
     def moved(self):
